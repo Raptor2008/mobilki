@@ -1,164 +1,117 @@
 package com.example.myapplication;
 
 import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.GridLayout;
+import android.widget.LinearLayout;
+import android.widget.RadioGroup;
+import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
+import androidx.core.graphics.ColorUtils;
 
 public class MainActivity extends AppCompatActivity {
 
-    EditText editTextLiczbaKostek;
-    Button buttonLosuj;
-    Button buttonRosnaco;
-    Button buttonMalejaco;
-
-    GridLayout gridKostki;
-    TextView textViewWyniki;
-
-    ArrayList<Integer> wyniki = new ArrayList<>();
+    int procentykwadrat = 100;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        editTextLiczbaKostek = findViewById(R.id.editTextLiczbaKostek);
+        TextView napis1 = findViewById(R.id.napiszad1);
+        TextView tekstprocenty1 = findViewById(R.id.procentyzad1);
+        SeekBar suwak1 = findViewById(R.id.suwak1);
 
-        buttonLosuj = findViewById(R.id.buttonLosuj);
-        buttonRosnaco = findViewById(R.id.buttonRosnaco);
-        buttonMalejaco = findViewById(R.id.buttonMalejaco);
-
-        gridKostki = findViewById(R.id.gridKostki);
-        textViewWyniki = findViewById(R.id.textViewWyniki);
-
-        gridKostki.setColumnCount(3);
-
-        buttonLosuj.setOnClickListener(new View.OnClickListener() {
+        suwak1.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
-            public void onClick(View view) {
-                losujKostki();
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                tekstprocenty1.setText("Przezroczystosc: " + progress + "%");
+
+                int alfa = (progress * 255) / 100;
+                int nowykolor = ColorUtils.setAlphaComponent(Color.BLACK, alfa);
+                napis1.setTextColor(nowykolor);
+            }
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
+        });
+
+        View kwadrat = findViewById(R.id.kwadrat);
+        TextView tekstprocenty2 = findViewById(R.id.procentyzad2);
+        Button btnminus = findViewById(R.id.przyciskminus);
+        Button btnplus = findViewById(R.id.przyciskplus);
+
+        btnminus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (procentykwadrat > 0) {
+                    procentykwadrat = procentykwadrat - 10;
+                    kwadrat.setAlpha(procentykwadrat / 100f);
+                    tekstprocenty2.setText("Wartosc: " + procentykwadrat + "%");
+                }
             }
         });
 
-        buttonRosnaco.setOnClickListener(new View.OnClickListener() {
+        btnplus.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-                Collections.sort(wyniki);
-
-                pokazWyniki();
-                pokazKostki();
+            public void onClick(View v) {
+                if (procentykwadrat < 100) {
+                    procentykwadrat = procentykwadrat + 10;
+                    kwadrat.setAlpha(procentykwadrat / 100f);
+                    tekstprocenty2.setText("Wartosc: " + procentykwadrat + "%");
+                }
             }
         });
 
-        buttonMalejaco.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Collections.sort(wyniki, Collections.reverseOrder());
+        LinearLayout panel = findViewById(R.id.mojpanel);
+        TextView tekstpanel = findViewById(R.id.tekstwpanelu);
+        RadioGroup grupa = findViewById(R.id.gruparadio);
+        SeekBar suwak3 = findViewById(R.id.suwak3);
 
-                pokazWyniki();
-                pokazKostki();
+        int kolortla = Color.parseColor("#4CAF50");
+        int kolortekstu = Color.WHITE;
+
+        grupa.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                panel.setAlpha(1f);
+                panel.setBackgroundColor(kolortla);
+                tekstpanel.setTextColor(kolortekstu);
+
+                int progress = suwak3.getProgress();
+                int alfa = (progress * 255) / 100;
+
+                if (checkedId == R.id.radiotlo) {
+                    panel.setBackgroundColor(ColorUtils.setAlphaComponent(kolortla, alfa));
+                } else if (checkedId == R.id.radiotekst) {
+                    tekstpanel.setTextColor(ColorUtils.setAlphaComponent(kolortekstu, alfa));
+                } else if (checkedId == R.id.radiocaly) {
+                    panel.setAlpha(progress / 100f);
+                }
             }
         });
-    }
 
-    public void losujKostki() {
+        suwak3.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                int wybranyid = grupa.getCheckedRadioButtonId();
+                int alfa = (progress * 255) / 100;
 
-        String tekst = editTextLiczbaKostek.getText().toString();
-
-        if (tekst.isEmpty()) {
-
-            Toast.makeText(this,
-                    "Podaj liczbe kostek",
-                    Toast.LENGTH_SHORT).show();
-
-            return;
-        }
-
-        int liczbaKostek = Integer.parseInt(tekst);
-
-        if (liczbaKostek <= 0) {
-
-            Toast.makeText(this,
-                    "Liczba kostek musi byc wieksza od 0",
-                    Toast.LENGTH_SHORT).show();
-
-            return;
-        }
-
-        wyniki.clear();
-
-        Random losowanie = new Random();
-
-        for (int i = 0; i < liczbaKostek; i++) {
-
-            int liczba = losowanie.nextInt(6) + 1;
-
-            wyniki.add(liczba);
-        }
-
-        pokazWyniki();
-        pokazKostki();
-    }
-
-    public void pokazWyniki() {
-
-        String tekst = "";
-
-        for (int i = 0; i < wyniki.size(); i++) {
-
-            tekst = tekst + wyniki.get(i);
-
-            if (i < wyniki.size() - 1) {
-                tekst = tekst + ", ";
+                if (wybranyid == R.id.radiotlo) {
+                    panel.setBackgroundColor(ColorUtils.setAlphaComponent(kolortla, alfa));
+                } else if (wybranyid == R.id.radiotekst) {
+                    tekstpanel.setTextColor(ColorUtils.setAlphaComponent(kolortekstu, alfa));
+                } else if (wybranyid == R.id.radiocaly) {
+                    panel.setAlpha(progress / 100f);
+                }
             }
-        }
-
-        textViewWyniki.setText(tekst);
-    }
-
-    public void pokazKostki() {
-
-        gridKostki.removeAllViews();
-
-        for (int i = 0; i < wyniki.size(); i++) {
-
-            TextView kostka = new TextView(this);
-
-            kostka.setText(String.valueOf(wyniki.get(i)));
-            kostka.setTextSize(30);
-            kostka.setTextColor(Color.BLACK);
-            kostka.setGravity(Gravity.CENTER);
-
-            GridLayout.LayoutParams ustawienia = new GridLayout.LayoutParams();
-
-            ustawienia.width = 180;
-            ustawienia.height = 180;
-
-            ustawienia.setMargins(10, 10, 10, 10);
-
-            kostka.setLayoutParams(ustawienia);
-
-            GradientDrawable tlo = new GradientDrawable();
-
-            tlo.setColor(Color.WHITE);
-            tlo.setStroke(4, Color.BLACK);
-            tlo.setCornerRadius(20);
-
-            kostka.setBackground(tlo);
-
-            gridKostki.addView(kostka);
-        }
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
+        });
     }
 }
