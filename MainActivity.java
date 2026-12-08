@@ -1,117 +1,92 @@
 package com.example.myapplication;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.RadioGroup;
-import android.widget.SeekBar;
+import android.widget.EditText;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.ColorUtils;
 
 public class MainActivity extends AppCompatActivity {
 
-    int procentykwadrat = 100;
+    private EditText poleLiczby;
+    private Button przyciskSortuj;
+    private Button przyciskWyczysc;
+    private TextView tekstWynik;
+    private TextView tekstBlad;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        TextView napis1 = findViewById(R.id.napiszad1);
-        TextView tekstprocenty1 = findViewById(R.id.procentyzad1);
-        SeekBar suwak1 = findViewById(R.id.suwak1);
+        poleLiczby = findViewById(R.id.txtLiczby);
+        przyciskSortuj = findViewById(R.id.przyciskSortuj);
+        przyciskWyczysc = findViewById(R.id.przyciskWyczysc);
+        tekstWynik = findViewById(R.id.wynikTextView);
+        tekstBlad = findViewById(R.id.bladTextView);
 
-        suwak1.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                tekstprocenty1.setText("Przezroczystosc: " + progress + "%");
-
-                int alfa = (progress * 255) / 100;
-                int nowykolor = ColorUtils.setAlphaComponent(Color.BLACK, alfa);
-                napis1.setTextColor(nowykolor);
-            }
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
-        });
-
-        View kwadrat = findViewById(R.id.kwadrat);
-        TextView tekstprocenty2 = findViewById(R.id.procentyzad2);
-        Button btnminus = findViewById(R.id.przyciskminus);
-        Button btnplus = findViewById(R.id.przyciskplus);
-
-        btnminus.setOnClickListener(new View.OnClickListener() {
+        przyciskSortuj.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (procentykwadrat > 0) {
-                    procentykwadrat = procentykwadrat - 10;
-                    kwadrat.setAlpha(procentykwadrat / 100f);
-                    tekstprocenty2.setText("Wartosc: " + procentykwadrat + "%");
+                tekstBlad.setText("");
+                tekstWynik.setText("Wynik sortowania:");
+
+                String wpisanyTekst = poleLiczby.getText().toString().trim();
+
+                if (wpisanyTekst.isEmpty()) {
+                    tekstBlad.setText("Błąd: Pole nie może być puste.");
+                    return;
                 }
+
+                String[] podzielone = wpisanyTekst.split("[,\\s]+");
+
+                if (podzielone.length != 10) {
+                    tekstBlad.setText("Błąd: Podaj dokładnie 10 liczb.");
+                    return;
+                }
+
+                int[] liczby = new int[10];
+
+                try {
+                    for (int i = 0; i < 10; i++) {
+                        liczby[i] = Integer.parseInt(podzielone[i]);
+                    }
+                } catch (NumberFormatException e) {
+                    tekstBlad.setText("Błąd: Wszystkie wartości muszą być liczbami całkowitymi.");
+                    return;
+                }
+
+                int n = liczby.length;
+                for (int i = 0; i < n - 1; i++) {
+                    for (int j = 0; j < n - i - 1; j++) {
+                        if (liczby[j] < liczby[j + 1]) {
+                            int tymczasowa = liczby[j];
+                            liczby[j] = liczby[j + 1];
+                            liczby[j + 1] = tymczasowa;
+                        }
+                    }
+                }
+
+                String wynikTekst = "Wynik sortowania: ";
+                for (int i = 0; i < liczby.length; i++) {
+                    wynikTekst += liczby[i];
+                    if (i < liczby.length - 1) {
+                        wynikTekst += ", ";
+                    }
+                }
+
+                tekstWynik.setText(wynikTekst);
             }
         });
 
-        btnplus.setOnClickListener(new View.OnClickListener() {
+        przyciskWyczysc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (procentykwadrat < 100) {
-                    procentykwadrat = procentykwadrat + 10;
-                    kwadrat.setAlpha(procentykwadrat / 100f);
-                    tekstprocenty2.setText("Wartosc: " + procentykwadrat + "%");
-                }
+                poleLiczby.setText("");
+                tekstWynik.setText("Wynik sortowania:");
+                tekstBlad.setText("");
             }
-        });
-
-        LinearLayout panel = findViewById(R.id.mojpanel);
-        TextView tekstpanel = findViewById(R.id.tekstwpanelu);
-        RadioGroup grupa = findViewById(R.id.gruparadio);
-        SeekBar suwak3 = findViewById(R.id.suwak3);
-
-        int kolortla = Color.parseColor("#4CAF50");
-        int kolortekstu = Color.WHITE;
-
-        grupa.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup group, int checkedId) {
-                panel.setAlpha(1f);
-                panel.setBackgroundColor(kolortla);
-                tekstpanel.setTextColor(kolortekstu);
-
-                int progress = suwak3.getProgress();
-                int alfa = (progress * 255) / 100;
-
-                if (checkedId == R.id.radiotlo) {
-                    panel.setBackgroundColor(ColorUtils.setAlphaComponent(kolortla, alfa));
-                } else if (checkedId == R.id.radiotekst) {
-                    tekstpanel.setTextColor(ColorUtils.setAlphaComponent(kolortekstu, alfa));
-                } else if (checkedId == R.id.radiocaly) {
-                    panel.setAlpha(progress / 100f);
-                }
-            }
-        });
-
-        suwak3.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                int wybranyid = grupa.getCheckedRadioButtonId();
-                int alfa = (progress * 255) / 100;
-
-                if (wybranyid == R.id.radiotlo) {
-                    panel.setBackgroundColor(ColorUtils.setAlphaComponent(kolortla, alfa));
-                } else if (wybranyid == R.id.radiotekst) {
-                    tekstpanel.setTextColor(ColorUtils.setAlphaComponent(kolortekstu, alfa));
-                } else if (wybranyid == R.id.radiocaly) {
-                    panel.setAlpha(progress / 100f);
-                }
-            }
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
         });
     }
 }
