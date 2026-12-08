@@ -6,134 +6,63 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity"
     android:orientation="vertical"
-    android:gravity="center">
+    android:gravity="center"
+    android:padding="20dp">
 
     <TextView
-        android:id="@+id/napiszad1"
+        android:id="@+id/tytulTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFEB3B"
-        android:padding="15dp"
-        android:text="Przykladowy duzy napis"
-        android:textColor="#000000"
-        android:textSize="26sp" />
-
-    <TextView
-        android:id="@+id/procentyzad1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Przezroczystosc: 100%" />
-
-    <SeekBar
-        android:id="@+id/suwak1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:max="100"
-        android:progress="100" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginBottom="15dp"
-        android:background="#CCCCCC" />
-
-    <View
-        android:id="@+id/kwadrat"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_gravity="center"
-        android:background="#2196F3" />
-
-    <TextView
-        android:id="@+id/procentyzad2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="8dp"
-        android:text="Wartosc: 100%" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:text="Sortowanie liczb"
+        android:textSize="24sp"
+        android:textStyle="bold"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:layout_marginBottom="20dp" />
 
-        <Button
-            android:id="@+id/przyciskminus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="10dp"
-            android:text="-10%" />
-
-        <Button
-            android:id="@+id/przyciskplus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="+10%" />
-    </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginBottom="15dp"
-        android:background="#CCCCCC" />
-
-    <LinearLayout
-        android:id="@+id/mojpanel"
+    <TextView
+        android:id="@+id/instrukcjaTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#4CAF50"
-        android:orientation="vertical"
-        android:padding="15dp">
+        android:text="Podaj 10 liczb całkowitych:"
+        android:textSize="16sp"
+        android:layout_marginBottom="8dp" />
 
-        <TextView
-            android:id="@+id/tekstwpanelu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Jakis tekst w srodku"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/przyciskwpanelu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Kliknij mnie" />
-    </LinearLayout>
-
-    <RadioGroup
-        android:id="@+id/gruparadio"
+    <EditText
+        android:id="@+id/txtLiczby"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp">
+        android:hint="Np. 5, 12, 3, 8, 20, 1, 15, 7, 10, 4"
+        android:inputType="text"
+        android:layout_marginBottom="20dp" />
 
-        <RadioButton
-            android:id="@+id/radiotlo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="tylko tło" />
-
-        <RadioButton
-            android:id="@+id/radiotekst"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="tylko tekst" />
-
-        <RadioButton
-            android:id="@+id/radiocaly"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="cały panel" />
-    </RadioGroup>
-
-    <SeekBar
-        android:id="@+id/suwak3"
+    <Button
+        android:id="@+id/przyciskSortuj"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
-        android:progress="100" />
+        android:text="Sortuj"
+        android:layout_marginBottom="10dp" />
+
+    <Button
+        android:id="@+id/przyciskWyczysc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wyczyść"
+        android:layout_marginBottom="25dp" />
+
+    <TextView
+        android:id="@+id/wynikTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wynik sortowania:"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:id="@+id/bladTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF0000"
+        android:textSize="16sp" />
+
 </LinearLayout>
-
